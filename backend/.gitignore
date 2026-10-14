@@ -1,7 +1,26 @@
 node_modules/
 .env
+.env.*
+!.env.example
 *.log
 uploads/
 storage/
 dist/
 .DS_Store
+
+# Test & coverage artifacts
+coverage/
+.nyc_output/
+*.lcov
+
+# Ad-hoc & scratch test scripts
+test_*.js
+test.js
+test_*.ts
+*.scratch.*
+
+# Allow formal test suite and scripts
+!tests/**
+!scripts/test-all-flows.js
+!scripts/generate-new-test-data.js
+
