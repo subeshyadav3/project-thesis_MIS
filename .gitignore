@@ -76,6 +76,8 @@ scratch/
 !backend/tests/**
 !backend/scripts/test-all-flows.js
 !backend/scripts/generate-new-test-data.js
+ai_chatbot/tests/**/__pycache__/
+ai_chatbot/tests/**/*.py[cod]
 
 # graphify — regenerable artifacts, not committed
 graphify-out/
