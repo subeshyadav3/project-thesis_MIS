@@ -1,0 +1,33 @@
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Python cache & bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Pytest & coverage artifacts
+.pytest_cache/
+.coverage
+htmlcov/
+*.coverage.*
+
+# Ad-hoc & scratch test scripts (prevents accidental secret leakage like test_evaluate*.py)
+test_*.py
+test.py
+test_evaluate*.py
+scratch*
+*.scratch.*
+
+# Allow formal test suite
+!tests/
+!tests/**
+tests/**/__pycache__/
+tests/**/*.py[cod]
