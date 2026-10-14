@@ -1,10 +1,15 @@
 # Dependencies
 node_modules/
 
-# Environment files
+# Environment & secret files
 .env
 .env.local
 .env.*.local
+*.pem
+*.key
+*.cert
+*.crt
+*.secret
 
 # Build output
 dist/
@@ -27,18 +32,50 @@ Thumbs.db
 # Storage (uploaded files)
 backend/storage/
 
-# Python
+# Python virtual environments & bytecode
 __pycache__/
-*.pyc
-*.pyo
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
 .ai/.venv/
+ai_chatbot/.venv/
 
-# Debug/test scripts
+# Test & coverage artifacts
+.pytest_cache/
+.coverage
+htmlcov/
+coverage/
+.nyc_output/
+
+# Ad-hoc & scratch test scripts (prevents accidental secret leakage)
+test_*.py
+test_*.js
+test_*.ts
+test_*.sh
+test_*.mjs
+test_*.cjs
+test.py
+test.js
+test.ts
+test_evaluate*.py
+**/test_evaluate*.py
 **/check_columns.js
 **/check_schema.js
 **/test_pdf.js
 **/generate_sample_excel.js
 **/sample_*.xlsx
+scratch/
+*.scratch.*
+
+# Allow formal test suites & verified test scripts
+!ai_chatbot/tests/
+!ai_chatbot/tests/**
+!backend/tests/
+!backend/tests/**
+!backend/scripts/test-all-flows.js
+!backend/scripts/generate-new-test-data.js
 
 # graphify — regenerable artifacts, not committed
 graphify-out/
