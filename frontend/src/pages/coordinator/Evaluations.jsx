@@ -390,10 +390,7 @@ function Evaluations() {
                   </div>
                 );
               })}
-              <div style={{
-                marginTop: 14, padding: 0, borderRadius: 12, overflow: 'hidden',
-                background: 'linear-gradient(135deg, #1e293b 0%, #334155 100%)', display: 'flex', alignItems: 'stretch',
-              }}>
+              <div className="grand-total-banner">
                 <div style={{ padding: '14px 18px', flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 1 }}>
                     <Icon name="award_star" className="material-symbols-outlined" style={{ fontSize: 16, color: '#94a3b8' }} />

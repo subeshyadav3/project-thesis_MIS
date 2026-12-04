@@ -67,20 +67,18 @@ function SupervisorDashboard() {
 
       {/* Pending supervision acceptance (Full-width prominent banner at top) */}
       {pendingSupervision.length > 0 && (
-        <div className="card" style={{ marginBottom: 24, border: '1px solid var(--color-warning-border, #f59e0b)', background: 'var(--color-warning-container-low, #fffbeb)', padding: 18, borderRadius: 'var(--border-radius-lg)' }}>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 14 }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-              <div style={{ width: 36, height: 36, borderRadius: '50%', background: '#fef3c7', color: '#b45309', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <Icon name="assignment_ind" className="material-symbols-outlined" />
-              </div>
-              <div>
-                <h3 style={{ margin: 0, fontSize: 16, fontWeight: 700, color: '#92400e' }}>
-                  Pending Supervision Requests ({pendingSupervision.length})
-                </h3>
-                <p style={{ margin: 0, fontSize: 12, color: '#b45309' }}>
-                  A coordinator has assigned you as supervisor for the following student(s). Please review and accept or decline.
-                </p>
-              </div>
+        <div className="supervision-banner">
+          <div className="supervision-banner-head">
+            <div className="supervision-banner-icon">
+              <Icon name="assignment_ind" className="material-symbols-outlined" />
+            </div>
+            <div>
+              <h3 className="supervision-banner-title">
+                Pending Supervision Requests ({pendingSupervision.length})
+              </h3>
+              <p className="supervision-banner-sub">
+                A coordinator has assigned you as supervisor for the following student(s). Please review and accept or decline.
+              </p>
             </div>
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
@@ -91,14 +89,10 @@ function SupervisorDashboard() {
                 ? (item.student ? `${item.student.firstName} ${item.student.lastName}` : 'A student')
                 : (item.members?.[0]?.student ? `${item.members[0].student.firstName} ${item.members[0].student.lastName}` : 'A student');
               return (
-                <div key={`${isThesis ? 't' : 'g'}-${item.id}`} style={{
-                  display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap',
-                  padding: '14px 16px', background: '#ffffff', borderRadius: 'var(--border-radius-md)', border: '1px solid #fde68a',
-                  boxShadow: '0 1px 3px rgba(0,0,0,0.05)'
-                }}>
+                <div key={`${isThesis ? 't' : 'g'}-${item.id}`} className="supervision-banner-item">
                   <div style={{ flex: 1, minWidth: 220 }}>
-                    <div style={{ fontSize: 14, fontWeight: 600, color: '#1e293b' }}>{itemTitle}</div>
-                    <div style={{ fontSize: 12, color: '#64748b', marginTop: 4 }}>
+                    <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--color-on-surface)' }}>{itemTitle}</div>
+                    <div style={{ fontSize: 12, color: 'var(--color-on-surface-variant)', marginTop: 4 }}>
                       {isThesis ? (item.projectType === 'PROJECT' ? 'Master Project' : "Master's Thesis") : 'Bachelor Project'} · Student: <strong>{studentName}</strong>
                     </div>
                   </div>
@@ -141,25 +135,18 @@ function SupervisorDashboard() {
                   <Link
                     key={item.id}
                     to={to}
-                    style={{
-                      display: 'flex', alignItems: 'center', gap: 10, padding: '11px 14px',
-                      border: '1px solid var(--color-outline-variant)', borderRadius: 'var(--border-radius-md)',
-                      background: 'var(--color-surface-container-lowest)', textDecoration: 'none',
-                      transition: 'border-color .15s',
-                    }}
-                    onMouseEnter={(e) => (e.currentTarget.style.borderColor = 'var(--color-primary)')}
-                    onMouseLeave={(e) => (e.currentTarget.style.borderColor = 'var(--color-outline-variant)')}
+                    className="list-row-card"
                   >
                     <span style={{ width: 8, height: 8, borderRadius: '50%', background: statusColor(s), flexShrink: 0 }} />
                     <div style={{ flex: 1, minWidth: 0 }}>
-                      <div style={{ fontSize: 13, fontWeight: 500, color: 'var(--color-on-surface)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                      <div style={{ fontSize: 13, fontWeight: 600, color: 'var(--color-on-surface)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                         {title(item)}
                       </div>
                       <div style={{ fontSize: 11, color: 'var(--color-on-surface-variant)' }}>
                         {s === 'PENDING' ? 'Awaiting your review' : 'Evaluation in progress'}
                       </div>
                     </div>
-                    <span className="badge" style={{ background: 'var(--color-primary-container)', color: 'var(--color-on-primary-container)', fontSize: 10 }}>
+                    <span className="badge badge-primary" style={{ fontSize: 10 }}>
                       {s}
                     </span>
                   </Link>

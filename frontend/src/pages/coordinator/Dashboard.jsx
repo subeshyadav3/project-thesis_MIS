@@ -214,14 +214,12 @@ function CoordinatorDashboard() {
       user={user}
       headerActions={
         batchOptions.length > 0 ? (
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8, background: 'var(--color-surface-container-lowest)', padding: '6px 14px', borderRadius: 10, border: '1px solid var(--color-outline-variant)' }}>
+          <div className="batch-filter-pill">
             <Icon name="filter_list" className="material-symbols-outlined" style={{ fontSize: 18, color: 'var(--color-primary)' }} />
             <label style={{ fontSize: 12, fontWeight: 600, color: 'var(--color-on-surface)', margin: 0, whiteSpace: 'nowrap' }}>
               Filter Batch:
             </label>
             <select
-              className="form-input"
-              style={{ padding: '4px 10px', fontSize: 13, borderRadius: 6, fontWeight: 600, minWidth: 130, cursor: 'pointer', border: 'none', background: 'transparent' }}
               value={selectedBatch}
               onChange={e => setSelectedBatch(e.target.value)}
             >
@@ -269,28 +267,21 @@ function CoordinatorDashboard() {
           </Suspense>
         )}
 
-        <div className="card">
+        <div className="card" style={{ marginBottom: 0 }}>
           <div className="card-header"><h3>Action Required</h3></div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
             {actions.map((a) => (
               <Link
                 key={a.title}
                 to={a.to}
-                style={{
-                  display: 'flex', alignItems: 'center', gap: 12, padding: '12px 14px',
-                  border: '1px solid var(--color-outline-variant)', borderRadius: 'var(--border-radius-md)',
-                  background: 'var(--color-surface-container-lowest)', textDecoration: 'none',
-                  transition: 'border-color .15s, transform .15s, box-shadow .15s',
-                }}
-                onMouseEnter={(e) => { e.currentTarget.style.borderColor = 'var(--color-primary)'; e.currentTarget.style.transform = 'translateY(-1px)'; }}
-                onMouseLeave={(e) => { e.currentTarget.style.borderColor = 'var(--color-outline-variant)'; e.currentTarget.style.transform = 'none'; }}
+                className="list-row-card"
               >
-                <div style={{ width: 36, height: 36, borderRadius: 'var(--border-radius-md)', flexShrink: 0, background: 'var(--color-primary-container)', color: 'var(--color-primary)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <div style={{ width: 38, height: 38, borderRadius: 10, flexShrink: 0, background: 'var(--color-primary-container)', color: 'var(--color-primary)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                   <Icon name={a.icon} className="material-symbols-outlined" style={{ fontSize: 20 }} />
                 </div>
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <div style={{ fontWeight: 600, fontSize: 13, color: 'var(--color-on-surface)' }}>{a.title}</div>
-                  <div style={{ fontSize: 11, color: 'var(--color-on-surface-variant)' }}>{a.desc}</div>
+                  <div style={{ fontSize: 11.5, color: 'var(--color-on-surface-variant)' }}>{a.desc}</div>
                 </div>
                 <Icon name="chevron_right" className="material-symbols-outlined" style={{ fontSize: 18, color: 'var(--color-outline)' }} />
               </Link>
