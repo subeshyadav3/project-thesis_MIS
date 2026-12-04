@@ -41,6 +41,7 @@
   - [13. Responsive Mobile UI, Dark Mode & Quick Search](#13-responsive-mobile-ui-dark-mode--quick-search)
 - [Tech Stack](#-tech-stack)
 - [System Architecture](#-system-architecture)
+- [Screenshots](#-screenshots)
 - [Getting Started](#-getting-started)
   - [Prerequisites](#prerequisites)
   - [Installation](#installation)
@@ -205,6 +206,12 @@ graph TD
 
 ## 🏗 System Architecture
 
+<div align="center">
+  <img src="docs/report/Images/fig_architecture.jpg" alt="TPMS 3-Tier System Architecture Diagram" width="820"/>
+</div>
+
+<br/>
+
 ```
 ┌─────────────────────────────────────────────────────────────┐
 │               React 18 + Vite (Frontend :3000)              │
@@ -229,6 +236,66 @@ graph TD
 │  AuditLog • Announcement • Recommendation • Document        │
 └─────────────────────────────────────────────────────────────┘
 ```
+
+---
+
+## 📸 Screenshots
+
+### Coordinator Portal & Administration
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/dashboard.png" alt="Coordinator Dashboard"/><br/>
+      <sub><b>Coordinator Dashboard</b> — Program KPIs, status distribution, and action queue</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/project_menu.png" alt="Bachelor Projects Management"/><br/>
+      <sub><b>Bachelor Projects Directory</b> — Multi-filter toolbar, status tracking, and bulk Excel upload</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/announcement.png" alt="Announcements & Group Formation Calls"/><br/>
+      <sub><b>Announcements &amp; Group Calls</b> — Dual BS/AD scheduling and dynamic proposal forms</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/evaluation_teacher.png" alt="Evaluation & Rubric Grading"/><br/>
+      <sub><b>Project Evaluation &amp; Grading</b> — Milestone scoring across defense phases and grand totals</sub>
+    </td>
+  </tr>
+</table>
+
+### Official PDF Generation & Student Portal
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/pdf_viewer.png" alt="Evaluation Review & PDF Preview"/><br/>
+      <sub><b>Live Evaluation Review &amp; IOE PDF Sheet</b> — Side-by-side mark editing and print-ready A4 output</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/student_dashboard.png" alt="Student Dashboard"/><br/>
+      <sub><b>Student Dashboard</b> — Active project overview, status badges, and notification inbox</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/group_formation.png" alt="Group Formation & Proposal Upload"/><br/>
+      <sub><b>Group Formation &amp; Proposal Upload</b> — Team member invitations and compulsory PDF upload</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/student_project.png" alt="Student Project Details & Milestones"/><br/>
+      <sub><b>Student Assignment View</b> — Supervisor/examiner roster, team members, and milestone progress</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" colspan="2">
+      <img src="docs/screenshots/document_submission.png" alt="Staged Document Submissions" width="760"/><br/>
+      <sub><b>Staged Document Submissions</b> — Proposal, Mid-Term, and Final report uploads with supervisor feedback</sub>
+    </td>
+  </tr>
+</table>
 
 ---
 
@@ -501,6 +568,10 @@ se/
 │   ├── public/                      # Static assets & downloadable Excel templates
 │   ├── vite.config.js               # Vite dev server (port 3000) & /api proxy
 │   └── package.json
+│
+├── docs/
+│   ├── screenshots/                 # Application UI screenshots for documentation
+│   └── report/Images/               # Architecture, DFD, ER, and UML diagrams
 │
 ├── TEST_SHOWCASE_README.md          # End-to-end demo & showcase walkthrough
 └── README.md
