@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
-import { Outlet, useLocation } from 'react-router-dom';
+import { Link, Outlet, useLocation } from 'react-router-dom';
 import { Suspense } from 'react';
 import { Icon } from './ui';
 import Sidebar from './Sidebar';
@@ -29,7 +29,22 @@ function AppLayout() {
 
   useEffect(() => {
     setActions(null);
+    setSidebarOpen(false);
   }, [pathname]);
+
+  useEffect(() => {
+    document.body.classList.toggle('sidebar-open', sidebarOpen);
+    return () => document.body.classList.remove('sidebar-open');
+  }, [sidebarOpen]);
+
+  useEffect(() => {
+    if (!sidebarOpen) return undefined;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setSidebarOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [sidebarOpen]);
 
   const toggleTheme = () => {
     const next = !dark;
@@ -39,6 +54,14 @@ function AppLayout() {
       document.body.classList.toggle('dark', next);
     } catch (_) { /* ignore */ }
   };
+
+  const initials = `${user?.firstName?.[0] || 'U'}${user?.lastName?.[0] || ''}`;
+  const fullName = `${user?.firstName || ''} ${user?.lastName || ''}`.trim() || 'Profile';
+  const roleLabel = user?.role === 'EXTERNAL_EXAMINER'
+    ? 'Examiner'
+    : user?.role
+      ? user.role.charAt(0) + user.role.slice(1).toLowerCase()
+      : '';
 
   return (
     <LayoutContext.Provider value={{ actions, setActions }}>
@@ -58,20 +81,19 @@ function AppLayout() {
               </button>
 
               <button
+                type="button"
+                className="topbar-search-btn"
                 onClick={() => setCommandPaletteOpen(true)}
-                style={{
-                  display: 'flex', alignItems: 'center', gap: 8, padding: '6px 12px',
-                  background: 'var(--color-surface-container-low)', border: '1px solid var(--color-outline-variant)',
-                  borderRadius: 'var(--border-radius-md)', color: 'var(--color-on-surface-variant)',
-                  fontSize: 13, cursor: 'pointer', fontFamily: 'var(--font-body)',
-                }}
+                aria-label="Quick search"
               >
-                <Icon name="search" className="material-symbols-outlined" style={{ fontSize: 18 }} />
-                <span>Search or type <kbd style={{ fontSize: 10, background: 'var(--color-surface-container)', padding: '1px 5px', borderRadius: 3 }}>Ctrl K</kbd></span>
+                <Icon name="search" className="material-symbols-outlined" style={{ fontSize: 17 }} />
+                <span className="topbar-search-text">Search projects, theses, users…</span>
+                <kbd className="topbar-search-kbd">Ctrl K</kbd>
               </button>
             </div>
             <div className="top-bar-actions">
               <button
+                type="button"
                 className="theme-toggle-btn"
                 onClick={toggleTheme}
                 title={dark ? 'Switch to light theme' : 'Switch to dark theme'}
@@ -81,6 +103,13 @@ function AppLayout() {
               </button>
               <NotificationBell />
               {actions}
+              <Link to="/profile" className="topbar-user-pill" title="Account & Profile">
+                <span className="topbar-user-avatar">{initials}</span>
+                <span className="topbar-user-meta">
+                  <span className="topbar-user-name">{fullName}</span>
+                  {roleLabel && <span className="topbar-user-role">{roleLabel}</span>}
+                </span>
+              </Link>
             </div>
           </header>
 

@@ -83,7 +83,7 @@ function WorkflowStepper({ status, degreeType = 'BACHELOR', projectType = 'THESI
         </span>
       </div>
 
-      <div style={{ display: 'flex', alignItems: 'center', position: 'relative', width: '100%' }}>
+      <div className="workflow-steps-track">
         {steps.map((step, idx) => {
           const state = getStepState(idx);
           const isLast = idx === steps.length - 1;
@@ -111,7 +111,7 @@ function WorkflowStepper({ status, degreeType = 'BACHELOR', projectType = 'THESI
           return (
             <React.Fragment key={step.id}>
               <div
-                style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', flex: 1, zIndex: 2, textAlign: 'center', position: 'relative' }}
+                className="workflow-step-item"
                 title={`${step.label}: ${isCompleted ? 'Completed' : isPartial ? `${reviewedCount}/${reviewedTotal} reviewer marks — ${pct}%` : isActive ? 'In progress' : 'Pending'}`}
               >
                 <div style={{
@@ -120,7 +120,10 @@ function WorkflowStepper({ status, degreeType = 'BACHELOR', projectType = 'THESI
                     : isPartial ? `conic-gradient(var(--color-primary) 0deg ${pct * 3.6}deg, var(--color-surface-container) ${pct * 3.6}deg 360deg)`
                     : isActive ? 'var(--color-primary)'
                     : 'var(--color-surface-container)',
-                  color: isCompleted || isActive ? '#fff' : isPartial ? 'var(--color-primary)' : 'var(--color-on-surface-variant)',
+                  color: isCompleted ? 'var(--color-on-success)'
+                    : isActive ? 'var(--color-on-primary)'
+                    : isPartial ? 'var(--color-primary)'
+                    : 'var(--color-on-surface-variant)',
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
                   fontWeight: 700, fontSize: 14,
                   boxShadow: isActive || isPartial ? '0 0 0 4px var(--color-primary-container)' : 'none',
@@ -152,12 +155,12 @@ function WorkflowStepper({ status, degreeType = 'BACHELOR', projectType = 'THESI
               </div>
 
               {!isLast && (
-                <div style={{
-                  flex: 1, height: 3, marginTop: -24,
-                  background: isStepDone(idx) ? 'var(--color-success)' : 'var(--color-outline-variant)',
-                  transition: 'background 0.3s ease',
-                  zIndex: 1,
-                }} />
+                <div
+                  className="workflow-step-connector"
+                  style={{
+                    background: isStepDone(idx) ? 'var(--color-success)' : 'var(--color-outline-variant)',
+                  }}
+                />
               )}
             </React.Fragment>
           );

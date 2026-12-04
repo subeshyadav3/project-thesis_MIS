@@ -645,7 +645,7 @@ function DepartmentManagement() {
                     placeholder="e.g. BCT or MSNCS"
                   />
                 </div>
-                <div className="form-row" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
+                <div className="form-row responsive-split-2">
                   <div className="form-group">
                     <label>Degree Type</label>
                     <select

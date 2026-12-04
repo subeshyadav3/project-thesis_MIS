@@ -152,7 +152,7 @@ function StudentProjectDetail() {
 
 
       <div style={{ display: 'flex', gap: 20, flexWrap: 'wrap', marginBottom: 24 }}>
-        <div className="card" style={{ flex: 1.5, minWidth: 300, marginBottom: 0 }}>
+        <div className="card" style={{ flex: 1.5, minWidth: 'min(100%, 280px)', marginBottom: 0 }}>
           <div className="card-header">
             <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
               <div style={{ width: 36, height: 36, borderRadius: 10, background: 'var(--color-primary-container)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
@@ -304,7 +304,7 @@ function StudentProjectDetail() {
       </div>
 
       <div style={{ display: 'flex', gap: 24, flexWrap: 'wrap' }}>
-        <div style={{ width: 180, minWidth: 180 }}>
+        <div className="assignment-progress-col">
           <div className="card" style={{ marginBottom: 0 }}>
             <div className="card-header">
               <h3 style={{ fontSize: 13 }}>Progress</h3>
@@ -359,7 +359,7 @@ function StudentProjectDetail() {
           </div>
         </div>
 
-        <div style={{ flex: 1, minWidth: 300 }}>
+        <div style={{ flex: 1, minWidth: 'min(100%, 280px)' }}>
           <div className="tabs" style={{ marginBottom: 16 }}>
             {stageKeys.map(st => (
               <div key={st} className={`tab ${feedbackTab === st ? 'active' : ''}`} onClick={() => setFeedbackTab(st)}>

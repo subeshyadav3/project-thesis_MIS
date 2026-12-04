@@ -256,16 +256,8 @@ function CommandPalette({ isOpen, onClose, user }) {
       style={{ zIndex: 9999, background: 'rgba(15, 23, 42, 0.6)', backdropFilter: 'blur(4px)' }}
     >
       <div
-        className="modal"
+        className="modal command-palette-modal"
         onClick={(e) => e.stopPropagation()}
-        style={{
-          maxWidth: 580,
-          width: '92%',
-          padding: 0,
-          borderRadius: 16,
-          overflow: 'hidden',
-          boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)',
-        }}
       >
         <div
           style={{
@@ -283,6 +275,7 @@ function CommandPalette({ isOpen, onClose, user }) {
           />
           <input
             type="text"
+            className="command-palette-input"
             placeholder={searchPlaceholder}
             value={query}
             onChange={(e) => {
@@ -386,24 +379,13 @@ function CommandPalette({ isOpen, onClose, user }) {
             ))}
         </div>
 
-        <div
-          style={{
-            padding: '8px 16px',
-            background: 'var(--color-surface-container-low)',
-            borderTop: '1px solid var(--color-outline-variant)',
-            display: 'flex',
-            justifyContent: 'space-between',
-            fontSize: 11,
-            color: 'var(--color-on-surface-variant)',
-          }}
-        >
+        <div className="command-palette-footer">
           <span>
-            Tip: Press{' '}
-            <kbd style={{ padding: '1px 4px', background: 'var(--color-surface-container)', borderRadius: 3 }}>Ctrl</kbd> +{' '}
-            <kbd style={{ padding: '1px 4px', background: 'var(--color-surface-container)', borderRadius: 3 }}>K</kbd>{' '}
-            anywhere
+            <kbd style={{ padding: '1px 5px', background: 'var(--color-surface-container)', borderRadius: 4, fontWeight: 600 }}>↑↓</kbd> Navigate ·{' '}
+            <kbd style={{ padding: '1px 5px', background: 'var(--color-surface-container)', borderRadius: 4, fontWeight: 600 }}>↵</kbd> Open ·{' '}
+            <kbd style={{ padding: '1px 5px', background: 'var(--color-surface-container)', borderRadius: 4, fontWeight: 600 }}>Esc</kbd> Close
           </span>
-          <span>TPMS Quick Search</span>
+          <span style={{ fontWeight: 600 }}>TPMS Quick Search</span>
         </div>
       </div>
     </div>

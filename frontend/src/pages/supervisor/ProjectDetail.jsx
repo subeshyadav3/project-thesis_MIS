@@ -278,11 +278,7 @@ function ProjectDetail() {
     <ErrorBoundary>
       <PageLayout title="" user={user}>
         {/* ─── HERO HEADER ─── */}
-        <div style={{
-          background: 'linear-gradient(135deg, #3730a3 0%, #0f172a 100%)',
-          borderRadius: 16, padding: '28px 32px', marginBottom: 24,
-          display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 16, flexWrap: 'wrap',
-        }}>
+        <div className="project-hero-banner">
           <div style={{ flex: 1, minWidth: 0 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 8, flexWrap: 'wrap' }}>
               <span className={`badge`} style={{
@@ -362,7 +358,7 @@ function ProjectDetail() {
 
             {/* Summary cards */}
             <div className="stats-grid" style={{ marginBottom: 24 }}>
-              <div className="stat-card bento-card" style={{ borderLeft: '3px solid var(--color-primary)' }}>
+              <div className="stat-card bento-card">
                 <div className="stat-icon" style={{ background: 'var(--color-primary-container)' }}>
                   <Icon name="score" className="material-symbols-outlined" />
                 </div>
@@ -372,7 +368,7 @@ function ProjectDetail() {
                 </div>
                 <div className="stat-label">Total Marks</div>
               </div>
-              <div className="stat-card bento-card" style={{ borderLeft: '3px solid var(--color-success)' }}>
+              <div className="stat-card bento-card">
                 <div className="stat-icon" style={{ background: 'var(--color-success-container)' }}>
                   <Icon name="checklist" className="material-symbols-outlined" />
                 </div>
@@ -382,7 +378,7 @@ function ProjectDetail() {
                 </div>
                 <div className="stat-label">Components Evaluated</div>
               </div>
-              <div className="stat-card bento-card" style={{ borderLeft: '3px solid var(--color-tertiary)' }}>
+              <div className="stat-card bento-card">
                 <div className="stat-icon" style={{ background: 'var(--color-tertiary-container)' }}>
                   <Icon name="trending_up" className="material-symbols-outlined" />
                 </div>
@@ -827,7 +823,10 @@ function ProjectDetail() {
 
         {/* ═══════════════ RECOMMENDATIONS TAB ═══════════════ */}
         {activeTab === 'recommendations' && (
-          <div style={{ display: 'grid', gridTemplateColumns: (isSupervisor || canManageItem || (isCoordinator && isItemSupervisor)) ? '1.5fr 1fr' : '1fr', gap: 24, alignItems: 'start' }}>
+          <div
+            className={(isSupervisor || canManageItem || (isCoordinator && isItemSupervisor)) ? 'responsive-split-2' : undefined}
+            style={{ display: 'grid', gridTemplateColumns: (isSupervisor || canManageItem || (isCoordinator && isItemSupervisor)) ? '1.5fr 1fr' : '1fr', gap: 24, alignItems: 'start' }}
+          >
             {/* Recommendation list */}
             <div className="card">
               <div className="card-header">

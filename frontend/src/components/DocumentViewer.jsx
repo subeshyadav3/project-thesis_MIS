@@ -30,9 +30,7 @@ function DocumentViewer({ fileUrl, fileName, onClose }) {
 
   return (
     <div className="modal-overlay" onClick={onClose} style={{ zIndex: 1000 }}>
-      <div className="modal" onClick={e => e.stopPropagation()} style={{
-        maxWidth: 900, width: '90vw', maxHeight: '85vh', display: 'flex', flexDirection: 'column',
-      }}>
+      <div className="modal doc-viewer-modal" onClick={e => e.stopPropagation()}>
         <div className="modal-header" style={{ flexShrink: 0 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10, flex: 1, minWidth: 0 }}>
             <div style={{
@@ -51,25 +49,25 @@ function DocumentViewer({ fileUrl, fileName, onClose }) {
               </p>
             </div>
           </div>
-          <div style={{ display: 'flex', gap: 6 }}>
-            <button className="btn btn-secondary" onClick={handleDownload} title="Download" style={{ padding: '6px 10px' }}>
+          <div style={{ display: 'flex', gap: 6, flexShrink: 0 }}>
+            <button className="btn btn-secondary icon-btn" onClick={handleDownload} title="Download" style={{ padding: '6px 10px' }}>
               <Icon name="download" className="material-symbols-outlined" style={{ fontSize: 18 }} />
             </button>
-            <button className="btn btn-secondary" onClick={handleOpenNewTab} title="Open in new tab" style={{ padding: '6px 10px' }}>
+            <button className="btn btn-secondary icon-btn" onClick={handleOpenNewTab} title="Open in new tab" style={{ padding: '6px 10px' }}>
               <Icon name="open_in_new" className="material-symbols-outlined" style={{ fontSize: 18 }} />
             </button>
-            <button className="btn btn-secondary" onClick={onClose} title="Close" style={{ padding: '6px 10px' }}>
+            <button className="btn btn-secondary icon-btn" onClick={onClose} title="Close" style={{ padding: '6px 10px' }}>
               <Icon name="close" className="material-symbols-outlined" style={{ fontSize: 18 }} />
             </button>
           </div>
         </div>
 
-        <div style={{ flex: 1, overflow: 'auto', padding: 16, minHeight: 300, background: 'var(--color-surface-container-lowest)' }}>
+        <div className="doc-viewer-body">
           {isPreviewable && !previewError ? (
             <iframe
               src={fullUrl}
               title={fileName}
-              style={{ width: '100%', height: '100%', minHeight: 500, border: 'none', borderRadius: 8 }}
+              className="doc-viewer-iframe"
               onError={() => setPreviewError(true)}
             />
           ) : (

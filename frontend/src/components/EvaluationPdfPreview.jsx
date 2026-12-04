@@ -245,10 +245,10 @@ export default function EvaluationPdfPreview({ type, id, onClose, onSave, initia
 
   return <>
     <div className="modal-overlay" onClick={onClose} style={{ zIndex: 1000 }}>
-      <div className="modal" style={{ maxWidth: 1240, width: '96%', height: '88vh', display: 'flex', flexDirection: 'column' }} onClick={e => e.stopPropagation()}>
+      <div className="modal eval-pdf-modal" onClick={e => e.stopPropagation()}>
         <div className="modal-header"><div className="modal-header-icon info"><Icon name="picture_as_pdf" className="material-symbols-outlined" /></div><div className="modal-header-text"><h2>Evaluation review & PDF</h2><p>Correct marks or feedback, then review the live print layout.</p></div></div>
         {error && <div style={{ margin: '0 16px 8px', color: 'var(--color-error)', fontSize: 13 }}>{error}</div>}
-        <div style={{ flex: 1, minHeight: 0, display: 'grid', gridTemplateColumns: 'minmax(300px, .85fr) minmax(0, 1.35fr)', gap: 16, padding: '0 16px 16px' }}>
+        <div className="eval-pdf-split">
           <section style={{ overflowY: 'auto', paddingRight: 4 }}>
             <h3 style={{ margin: '0 0 8px', fontSize: 15 }}>{type === 'group' ? item?.projectTitle || 'Project' : item?.title || 'Thesis'}</h3>
             <p style={{ margin: '0 0 14px', fontSize: 12, color: 'var(--color-on-surface-variant)' }}>{type === 'group' ? item?.name : `${item?.student?.firstName || ''} ${item?.student?.lastName || ''}`}</p>
