@@ -75,7 +75,7 @@ function Profile() {
       ) : (
       <div style={{ display: 'flex', gap: 24, flexWrap: 'wrap' }}>
         {/* Left: Main Profile Card */}
-        <div className="card" style={{ flex: 2, minWidth: 280, marginBottom: 0 }}>
+        <div className="card" style={{ flex: 2, minWidth: 'min(100%, 280px)', marginBottom: 0 }}>
           {/* Avatar + Name */}
           <div style={{ display: 'flex', alignItems: 'center', gap: 20, padding: '24px 0 16px', borderBottom: '1px solid var(--color-outline-variant)', marginBottom: 20 }}>
             <div style={{
@@ -178,7 +178,7 @@ function Profile() {
         </div>
 
         {/* Right: Account Status + Reset Password */}
-        <div style={{ width: 300, minWidth: 280, display: 'flex', flexDirection: 'column', gap: 16 }}>
+        <div style={{ flex: '1 1 280px', maxWidth: '100%', display: 'flex', flexDirection: 'column', gap: 16 }}>
           {/* Reset Password Card */}
           <div className="card">
             <div className="card-header">

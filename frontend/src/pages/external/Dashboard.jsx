@@ -66,14 +66,9 @@ function ExternalDashboard() {
             ) : (
               <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                 {groups.slice(0, 5).map(g => (
-                  <Link key={g.id} to={`/external/evaluate/group/${g.id}`} style={{
-                    display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-                    padding: '10px 16px', borderRadius: 8, textDecoration: 'none',
-                    background: 'var(--color-surface-container-low)', color: 'var(--color-on-surface)',
-                    border: '1px solid var(--color-outline-variant)'
-                  }}>
+                  <Link key={g.id} to={`/external/evaluate/group/${g.id}`} className="list-row-card">
                     <div>
-                      <div style={{ fontWeight: 500, fontSize: 14 }}>{g.name}</div>
+                      <div style={{ fontWeight: 600, fontSize: 14 }}>{g.name}</div>
                       <div style={{ fontSize: 12, color: 'var(--color-on-surface-variant)' }}>{g.projectTitle}</div>
                     </div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
@@ -110,14 +105,9 @@ function ExternalDashboard() {
             ) : (
               <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                 {theses.slice(0, 5).map(t => (
-                  <Link key={t.id} to={`/external/evaluate/thesis/${t.id}`} style={{
-                    display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-                    padding: '10px 16px', borderRadius: 8, textDecoration: 'none',
-                    background: 'var(--color-surface-container-low)', color: 'var(--color-on-surface)',
-                    border: '1px solid var(--color-outline-variant)'
-                  }}>
+                  <Link key={t.id} to={`/external/evaluate/thesis/${t.id}`} className="list-row-card">
                     <div>
-                      <div style={{ fontWeight: 500, fontSize: 14 }}>{t.student?.firstName} {t.student?.lastName}</div>
+                      <div style={{ fontWeight: 600, fontSize: 14 }}>{t.student?.firstName} {t.student?.lastName}</div>
                       <div style={{ fontSize: 12, color: 'var(--color-on-surface-variant)' }}>{t.title}</div>
                     </div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>

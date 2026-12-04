@@ -91,29 +91,22 @@ function StudentDashboard() {
                   View All
                 </Link>
               </div>
-              <div style={{ display: 'flex', flexDirection: 'column' }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
                 {groups.slice(0, 3).map(g => (
-                  <Link key={g.id} to={`/student/project/${g.id}`} style={{ textDecoration: 'none', color: 'inherit' }}>
-                    <div className="row-hover" style={{
-                      padding: '10px 16px', display: 'flex', alignItems: 'center', gap: 10,
-                      borderBottom: '1px solid var(--color-outline-variant)',
-                      cursor: 'pointer',
-                    }}
-                    >
-                      <div style={{
-                        width: 8, height: 8, borderRadius: '50%', flexShrink: 0,
-                        background: g.status === 'COMPLETED' ? 'var(--color-success)' : g.status === 'ACTIVE' ? 'var(--color-primary)' : 'var(--color-outline)',
-                      }} />
-                      <div style={{ flex: 1, minWidth: 0 }}>
-                        <div style={{ fontSize: 13, fontWeight: 500, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                          {g.projectTitle}
-                        </div>
-                        <div style={{ fontSize: 11, color: 'var(--color-on-surface-variant)' }}>
-                          {g.name} · {g.batch || '—'}
-                        </div>
+                  <Link key={g.id} to={`/student/project/${g.id}`} className="list-row-card">
+                    <div style={{
+                      width: 8, height: 8, borderRadius: '50%', flexShrink: 0,
+                      background: g.status === 'COMPLETED' ? 'var(--color-success)' : g.status === 'ACTIVE' ? 'var(--color-primary)' : 'var(--color-outline)',
+                    }} />
+                    <div style={{ flex: 1, minWidth: 0 }}>
+                      <div style={{ fontSize: 13.5, fontWeight: 600, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                        {g.projectTitle}
                       </div>
-                      <StatusBadge status={g.status} sm />
+                      <div style={{ fontSize: 11.5, color: 'var(--color-on-surface-variant)' }}>
+                        {g.name} · {g.batch || '—'}
+                      </div>
                     </div>
+                    <StatusBadge status={g.status} sm />
                   </Link>
                 ))}
               </div>
@@ -128,29 +121,22 @@ function StudentDashboard() {
                   View All
                 </Link>
               </div>
-              <div style={{ display: 'flex', flexDirection: 'column' }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
                 {theses.slice(0, 3).map(t => (
-                  <Link key={t.id} to={`/student/thesis/${t.id}`} style={{ textDecoration: 'none', color: 'inherit' }}>
-                    <div className="row-hover" style={{
-                      padding: '10px 16px', display: 'flex', alignItems: 'center', gap: 10,
-                      borderBottom: '1px solid var(--color-outline-variant)',
-                      cursor: 'pointer',
-                    }}
-                    >
-                      <div style={{
-                        width: 8, height: 8, borderRadius: '50%', flexShrink: 0,
-                        background: t.status === 'COMPLETED' ? 'var(--color-success)' : t.status === 'ACTIVE' ? 'var(--color-primary)' : 'var(--color-outline)',
-                      }} />
-                      <div style={{ flex: 1, minWidth: 0 }}>
-                        <div style={{ fontSize: 13, fontWeight: 500, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                          {t.title}
-                        </div>
-                        <div style={{ fontSize: 11, color: 'var(--color-on-surface-variant)' }}>
-                          {t.batch ? `Batch ${t.batch}` : '—'}
-                        </div>
+                  <Link key={t.id} to={`/student/thesis/${t.id}`} className="list-row-card">
+                    <div style={{
+                      width: 8, height: 8, borderRadius: '50%', flexShrink: 0,
+                      background: t.status === 'COMPLETED' ? 'var(--color-success)' : t.status === 'ACTIVE' ? 'var(--color-primary)' : 'var(--color-outline)',
+                    }} />
+                    <div style={{ flex: 1, minWidth: 0 }}>
+                      <div style={{ fontSize: 13.5, fontWeight: 600, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                        {t.title}
                       </div>
-                      <StatusBadge status={t.status} sm />
+                      <div style={{ fontSize: 11.5, color: 'var(--color-on-surface-variant)' }}>
+                        {t.batch ? `Batch ${t.batch}` : '—'}
+                      </div>
                     </div>
+                    <StatusBadge status={t.status} sm />
                   </Link>
                 ))}
               </div>

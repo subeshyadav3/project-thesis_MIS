@@ -16,80 +16,151 @@ function Sidebar({ user, isOpen, onClose }) {
 
   const isActive = (path) => location.pathname === path || location.pathname.startsWith(path + '/') ? 'active' : '';
 
-  const maintainerLinks = [
-    { path: '/maintainer', label: 'Dashboard', icon: 'dashboard' },
-    { path: '/maintainer/users', label: 'User Management', icon: 'groups' },
-    { path: '/maintainer/departments', label: 'Departments', icon: 'account_balance' },
-    { path: '/maintainer/audit-log', label: 'Audit Logs', icon: 'history' },
-    { path: '/maintainer/files-audit', label: 'File Activity', icon: 'folder_open' },
+  const maintainerSections = [
+    {
+      label: 'Overview',
+      items: [{ path: '/maintainer', label: 'Dashboard', icon: 'dashboard' }],
+    },
+    {
+      label: 'Administration',
+      items: [
+        { path: '/maintainer/users', label: 'User Management', icon: 'groups' },
+        { path: '/maintainer/departments', label: 'Departments', icon: 'account_balance' },
+      ],
+    },
+    {
+      label: 'Monitoring',
+      items: [
+        { path: '/maintainer/audit-log', label: 'Audit Logs', icon: 'history' },
+        { path: '/maintainer/files-audit', label: 'File Activity', icon: 'folder_open' },
+      ],
+    },
   ];
 
   const degreeType = user?.program?.degreeType;
   const isBachelor = degreeType === 'BACHELOR';
   const isMaster = degreeType === 'MASTER';
 
-  const coordinatorLinks = [
-    { path: '/coordinator', label: 'Dashboard', icon: 'dashboard' },
-    ...(!isMaster ? [{ path: '/coordinator/bachelor', label: 'Bachelor Projects', icon: 'school' }] : []),
-    ...(!isBachelor ? [{ path: '/coordinator/master', label: "Master's Thesis", icon: 'library_books' }] : []),
-    { path: '/coordinator/evaluations', label: 'Evaluations', icon: 'grading' },
-    { path: '/coordinator/supervisors', label: 'Supervisors', icon: 'supervisor_account' },
-    { path: '/coordinator/examiners', label: 'Examiners', icon: 'person' },
-    { path: '/coordinator/users', label: 'Users', icon: 'groups' },
-    { path: '/supervisor/master', label: 'Supervised Theses', icon: 'task_alt' },
-    { path: '/supervisor/bachelor', label: 'Supervised Projects', icon: 'task_alt' },
-    { path: '/external/evaluations', label: 'Examinations', icon: 'rate_review' },
-    { path: '/coordinator/announcements', label: 'Announcements', icon: 'campaign' },
-    { path: '/coordinator/audit-log', label: 'Audit Log', icon: 'history' },
-    { path: '/coordinator/notifications', label: 'Notifications', icon: 'notifications' },
+  const coordinatorSections = [
+    {
+      label: 'Overview',
+      items: [{ path: '/coordinator', label: 'Dashboard', icon: 'dashboard' }],
+    },
+    {
+      label: 'Academic Programs',
+      items: [
+        ...(!isMaster ? [{ path: '/coordinator/bachelor', label: 'Bachelor Projects', icon: 'school' }] : []),
+        ...(!isBachelor ? [{ path: '/coordinator/master', label: "Master's Thesis", icon: 'library_books' }] : []),
+        { path: '/coordinator/evaluations', label: 'Evaluations', icon: 'grading' },
+      ],
+    },
+    {
+      label: 'People & Faculty',
+      items: [
+        { path: '/coordinator/supervisors', label: 'Supervisors', icon: 'supervisor_account' },
+        { path: '/coordinator/examiners', label: 'Examiners', icon: 'person' },
+        { path: '/coordinator/users', label: 'Users', icon: 'groups' },
+      ],
+    },
+    {
+      label: 'My Supervision & Review',
+      items: [
+        { path: '/supervisor/master', label: 'Supervised Theses', icon: 'task_alt' },
+        { path: '/supervisor/bachelor', label: 'Supervised Projects', icon: 'task_alt' },
+        { path: '/external/evaluations', label: 'Examinations', icon: 'rate_review' },
+      ],
+    },
+    {
+      label: 'Communications & Logs',
+      items: [
+        { path: '/coordinator/announcements', label: 'Announcements', icon: 'campaign' },
+        { path: '/coordinator/audit-log', label: 'Audit Log', icon: 'history' },
+        { path: '/coordinator/notifications', label: 'Notifications', icon: 'notifications' },
+      ],
+    },
   ];
 
-  const supervisorLinks = [
-    { path: '/supervisor', label: 'Dashboard', icon: 'dashboard' },
-    ...(!isMaster ? [{ path: '/supervisor/bachelor', label: 'Bachelor Projects', icon: 'school' }] : []),
-    ...(!isBachelor ? [{ path: '/supervisor/master', label: "Master's Thesis", icon: 'library_books' }] : []),
-    { path: '/external/evaluations', label: 'Examinations', icon: 'rate_review' },
-    { path: '/supervisor/notifications', label: 'Notifications', icon: 'notifications' },
+  const supervisorSections = [
+    {
+      label: 'Overview',
+      items: [{ path: '/supervisor', label: 'Dashboard', icon: 'dashboard' }],
+    },
+    {
+      label: 'Supervision',
+      items: [
+        ...(!isMaster ? [{ path: '/supervisor/bachelor', label: 'Bachelor Projects', icon: 'school' }] : []),
+        ...(!isBachelor ? [{ path: '/supervisor/master', label: "Master's Thesis", icon: 'library_books' }] : []),
+      ],
+    },
+    {
+      label: 'Evaluation',
+      items: [
+        { path: '/external/evaluations', label: 'Examinations', icon: 'rate_review' },
+        { path: '/supervisor/notifications', label: 'Notifications', icon: 'notifications' },
+      ],
+    },
   ];
 
   const storedUser = JSON.parse(localStorage.getItem('user') || '{}');
   const sType = storedUser?.degreeType === 'BACHELOR' ? 'bachelor' : storedUser?.degreeType === 'MASTER' ? 'master' : storedUser?.studentType;
 
-  const studentLinks = [
-    { path: '/student', label: 'Dashboard', icon: 'dashboard' },
-    ...(sType === 'bachelor'
-      ? [
-          { path: '/student/projects', label: 'Projects', icon: 'school' },
-          { path: '/student/groups', label: 'Groups', icon: 'group_add' },
-        ]
-      : sType === 'master'
-        ? [
-            { path: '/student/theses', label: 'Theses', icon: 'library_books' },
-            { path: '/student/forms', label: 'Thesis Forms', icon: 'description' },
-          ]
-        : [
-            { path: '/student/projects', label: 'Projects', icon: 'school' },
-            { path: '/student/theses', label: 'Theses', icon: 'library_books' },
-            { path: '/student/groups', label: 'Groups', icon: 'group_add' },
-            { path: '/student/forms', label: 'Forms', icon: 'description' },
-          ]
-    ),
-    { path: '/student/submissions', label: 'Project Submission', icon: 'upload_file' },
-    { path: '/student/notifications', label: 'Notifications', icon: 'notifications' },
+  const studentSections = [
+    {
+      label: 'Overview',
+      items: [{ path: '/student', label: 'Dashboard', icon: 'dashboard' }],
+    },
+    {
+      label: 'Academic Work',
+      items: [
+        ...(sType === 'bachelor'
+          ? [
+              { path: '/student/projects', label: 'Projects', icon: 'school' },
+              { path: '/student/groups', label: 'Groups', icon: 'group_add' },
+            ]
+          : sType === 'master'
+            ? [
+                { path: '/student/theses', label: 'Theses', icon: 'library_books' },
+                { path: '/student/forms', label: 'Thesis Forms', icon: 'description' },
+              ]
+            : [
+                { path: '/student/projects', label: 'Projects', icon: 'school' },
+                { path: '/student/theses', label: 'Theses', icon: 'library_books' },
+                { path: '/student/groups', label: 'Groups', icon: 'group_add' },
+                { path: '/student/forms', label: 'Forms', icon: 'description' },
+              ]
+        ),
+        { path: '/student/submissions', label: 'Project Submission', icon: 'upload_file' },
+      ],
+    },
+    {
+      label: 'Updates',
+      items: [{ path: '/student/notifications', label: 'Notifications', icon: 'notifications' }],
+    },
   ];
 
-  const externalLinks = [
-    { path: '/external', label: 'Dashboard', icon: 'dashboard' },
-    { path: '/external/evaluations', label: 'Evaluations', icon: 'grading' },
-    { path: '/external/notifications', label: 'Notifications', icon: 'notifications' },
+  const externalSections = [
+    {
+      label: 'Examiner Portal',
+      items: [
+        { path: '/external', label: 'Dashboard', icon: 'dashboard' },
+        { path: '/external/evaluations', label: 'Evaluations', icon: 'grading' },
+        { path: '/external/notifications', label: 'Notifications', icon: 'notifications' },
+      ],
+    },
   ];
 
-  const links = user?.role === 'MAINTAINER' ? maintainerLinks
-    : user?.role === 'COORDINATOR' ? coordinatorLinks
-    : user?.role === 'SUPERVISOR' ? supervisorLinks
-    : user?.role === 'STUDENT' ? studentLinks
-    : user?.role === 'EXTERNAL_EXAMINER' ? externalLinks
+  const sections = user?.role === 'MAINTAINER' ? maintainerSections
+    : user?.role === 'COORDINATOR' ? coordinatorSections
+    : user?.role === 'SUPERVISOR' ? supervisorSections
+    : user?.role === 'STUDENT' ? studentSections
+    : user?.role === 'EXTERNAL_EXAMINER' ? externalSections
     : [];
+
+  const roleBadge = user?.role === 'EXTERNAL_EXAMINER'
+    ? 'External Examiner'
+    : user?.role
+      ? user.role.charAt(0) + user.role.slice(1).toLowerCase()
+      : 'User';
 
   return (
     <>
@@ -111,7 +182,7 @@ function Sidebar({ user, isOpen, onClose }) {
             />
             <div className="logo-text">
               <h2>TPMS</h2>
-              <p>Thesis/Project Management System</p>
+              <p>IOE · Thesis &amp; Project</p>
             </div>
           </div>
           {/* Close button visible only inside mobile viewports */}
@@ -121,14 +192,19 @@ function Sidebar({ user, isOpen, onClose }) {
         </div>
 
         <ul className="sidebar-nav">
-          {links.map((link) => (
-            <li key={link.path}>
-              {/* Added onClose trigger to menu links so drawer rolls away upon selecting pages */}
-              <Link to={link.path} className={isActive(link.path)} onClick={onClose}>
-                <Icon name={link.icon} className="material-symbols-outlined" />
-                <span>{link.label}</span>
-              </Link>
-            </li>
+          {sections.map((section) => (
+            <React.Fragment key={section.label}>
+              <li className="sidebar-section-label">{section.label}</li>
+              {section.items.map((link) => (
+                <li key={link.path}>
+                  {/* Added onClose trigger to menu links so drawer rolls away upon selecting pages */}
+                  <Link to={link.path} className={isActive(link.path)} onClick={onClose}>
+                    <Icon name={link.icon} className="material-symbols-outlined" />
+                    <span>{link.label}</span>
+                  </Link>
+                </li>
+              ))}
+            </React.Fragment>
           ))}
         </ul>
 
@@ -140,12 +216,13 @@ function Sidebar({ user, isOpen, onClose }) {
             <div className="sidebar-profile-info">
               <div className="sidebar-profile-name">{user?.firstName} {user?.lastName}</div>
               <div className="sidebar-profile-email">{user?.email || ''}</div>
+              <span className="sidebar-role-pill">{roleBadge}</span>
             </div>
             <Icon name="chevron_right" className="material-symbols-outlined sidebar-profile-arrow" />
           </div>
           <button className="sidebar-logout-btn" onClick={() => setShowLogoutConfirm(true)}>
             <Icon name="logout" className="material-symbols-outlined" />
-            <span>Logout</span>
+            <span>Sign Out</span>
           </button>
         </div>
 

@@ -194,7 +194,7 @@ function ExternalExaminerEvaluationPage() {
           {/* Project Overview */}
           <div className="card" style={{ marginBottom: 24 }}>
             <div className="card-header"><h3>Project Overview</h3></div>
-            <div style={{ display: 'grid', gridTemplateColumns: 'auto 1fr', gap: '8px 24px', padding: '12px 16px', fontSize: 14 }}>
+            <div className="eval-overview-grid">
               {type === 'group' && (
                 <>
                   <span style={{ fontWeight: 600, color: 'var(--color-on-surface-variant)' }}>Group:</span>

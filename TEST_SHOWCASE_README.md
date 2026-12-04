@@ -90,8 +90,8 @@ The database reflects the IOE Tribhuvan University semester progression:
 
 ---
 
-### Part C: Student Portal Flow (`082msncs01@pcampus.edu.np`)
-1. **Login:** `/login` with `082msncs01@pcampus.edu.np` (Password: `subesh`).
+### Part C: Student Portal Flow (`subeshgaming@gmail.com` / `082MSNCS01`)
+1. **Login:** `/login` with `subeshgaming@gmail.com` (Password: `subesh`).
 2. **Concept Form Submission & Edit:**
    - Navigate to **Thesis Forms**.
    - Show status badge **"Submitted (Editable)"**.

@@ -920,11 +920,11 @@ const filteredGroups = useMemo(() => {
               <div className="detail-section">
                 <h4 className="detail-section-title">Edit Assignments</h4>
                 <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap' }}>
-                  <div className="form-group" style={{ flex: 1, minWidth: 300 }}>
+                  <div className="form-group" style={{ flex: 1, minWidth: 'min(100%, 240px)' }}>
                     <label>Project Title</label>
                     <input className="form-input" type="text" value={editTitle} onChange={e => setEditTitle(e.target.value)} />
                   </div>
-                  <div className="form-group" style={{ flex: 1, minWidth: 300 }}>
+                  <div className="form-group" style={{ flex: 1, minWidth: 'min(100%, 240px)' }}>
                     <label>Description</label>
                     <textarea className="form-input" rows={3} value={editDescription} onChange={e => setEditDescription(e.target.value)} placeholder="Project description..." />
                   </div>
