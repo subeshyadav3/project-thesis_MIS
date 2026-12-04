@@ -63,6 +63,7 @@ test_evaluate*.py
 **/test_evaluate*.py
 **/check_columns.js
 **/check_schema.js
+**/debug_*.js
 **/test_pdf.js
 **/generate_sample_excel.js
 **/sample_*.xlsx
