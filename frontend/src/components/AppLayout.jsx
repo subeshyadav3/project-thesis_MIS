@@ -91,6 +91,7 @@ function AppLayout() {
                 <kbd className="topbar-search-kbd">Ctrl K</kbd>
               </button>
             </div>
+            {actions && <div className="topbar-page-actions">{actions}</div>}
             <div className="top-bar-actions">
               <button
                 type="button"
@@ -102,7 +103,6 @@ function AppLayout() {
                 <Icon name={dark ? 'light_mode' : 'dark_mode'} className="material-symbols-outlined" />
               </button>
               <NotificationBell />
-              {actions}
               <Link to="/profile" className="topbar-user-pill" title="Account & Profile">
                 <span className="topbar-user-avatar">{initials}</span>
                 <span className="topbar-user-meta">
