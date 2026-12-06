@@ -1262,7 +1262,7 @@ const filteredGroups = useMemo(() => {
           </div>
         ) : (
           <>
-            <table style={{ tableLayout: 'fixed', minWidth: 0 }}>
+            <table className="data-table-wide" style={{ tableLayout: 'fixed', minWidth: 0 }}>
               <colgroup>
                 <col style={{ width: 32 }} />
                 <col />
